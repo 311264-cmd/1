@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>純前端範例頁面</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>純前端網頁示範</h1>
+      <p>使用 HTML、CSS、JavaScript 實作，不套用任何框架。</p>
+    </header>
+
+    <section class="card">
+      <h2>互動按鈕</h2>
+      <p>點擊按鈕後會顯示現在時間，並切換主題色彩。</p>
+      <button id="actionButton" type="button">點我</button>
+      <div id="output" class="output">目前尚未點擊</div>
+    </section>
+
+    <section class="card">
+      <h2>資料清單</h2>
+      <ul id="itemList"></ul>
+      <button id="addItemButton" type="button">新增一筆項目</button>
+    </section>
+
+    <footer>
+      <p>這是一個純前端靜態網頁，不依賴第三方框架。</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
