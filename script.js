@@ -1,63 +1,93 @@
-const actionButton = document.getElementById("actionButton");
-const output = document.getElementById("output");
-const addItemButton = document.getElementById("addItemButton");
-const itemList = document.getElementById("itemList");
+const todoTitleInput = document.getElementById("todoTitle");
+const todoDescriptionInput = document.getElementById("todoDescription");
+const addTodoButton = document.getElementById("addTodoButton");
+const todoList = document.getElementById("todoList");
 
-let itemCounter = 1;
-let themeToggle = false;
+const todos = [
+  {
+    title: "Todo 1",
+    description: "這是 Todo 1 的描述，點擊項目可以展開此說明。",
+    completed: false,
+    expanded: false,
+  },
+  {
+    title: "Todo 2",
+    description: "這是 Todo 2 的描述，用於示範預設 Todo 內容。",
+    completed: false,
+    expanded: false,
+  },
+];
 
-function formatTime(date) {
-  return date.toLocaleTimeString("zh-TW", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
+function renderTodos() {
+  todoList.innerHTML = "";
+
+  todos.forEach((todo, index) => {
+    const item = document.createElement("li");
+    item.className = "todo-item";
+
+    const mainRow = document.createElement("div");
+    mainRow.className = "todo-main";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = todo.completed;
+    checkbox.addEventListener("change", () => {
+      todo.completed = checkbox.checked;
+    });
+
+    const title = document.createElement("span");
+    title.className = "todo-title";
+    title.textContent = todo.title;
+    title.addEventListener("click", () => {
+      todo.expanded = !todo.expanded;
+      renderTodos();
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-button";
+    deleteButton.type = "button";
+    deleteButton.textContent = "刪除";
+    deleteButton.addEventListener("click", () => {
+      todos.splice(index, 1);
+      renderTodos();
+    });
+
+    mainRow.appendChild(checkbox);
+    mainRow.appendChild(title);
+    mainRow.appendChild(deleteButton);
+
+    const description = document.createElement("div");
+    description.className = `todo-description ${todo.expanded ? "expanded" : ""}`;
+    description.textContent = todo.description;
+
+    item.appendChild(mainRow);
+    item.appendChild(description);
+    todoList.appendChild(item);
   });
 }
 
-function updateOutput() {
-  const now = new Date();
-  output.textContent = `目前時間：${formatTime(now)}，主題已切換 ${themeToggle ? "深色" : "淺色"}`;
-}
+function addTodo() {
+  const title = todoTitleInput.value.trim();
+  const description = todoDescriptionInput.value.trim();
 
-function toggleTheme() {
-  themeToggle = !themeToggle;
-  if (themeToggle) {
-    document.documentElement.style.setProperty("--bg", "#0f111a");
-    document.documentElement.style.setProperty("--card", "#151827");
-    document.documentElement.style.setProperty("--text", "#eef1ff");
-    document.documentElement.style.setProperty("--accent", "#9a8cff");
-    document.documentElement.style.setProperty("--accent-strong", "#7865ff");
-    document.documentElement.style.setProperty("--border", "#2d335a");
-    document.body.style.background = "linear-gradient(160deg, #0d101e 0%, #1c2140 100%)";
-  } else {
-    document.documentElement.style.setProperty("--bg", "#f7f7ff");
-    document.documentElement.style.setProperty("--card", "#ffffff");
-    document.documentElement.style.setProperty("--text", "#1d1f29");
-    document.documentElement.style.setProperty("--accent", "#5f6bfd");
-    document.documentElement.style.setProperty("--accent-strong", "#2f40f6");
-    document.documentElement.style.setProperty("--border", "#dce0ff");
-    document.body.style.background = "linear-gradient(160deg, #fdfbff 0%, #f1f4ff 100%)";
+  if (!title) {
+    alert("請輸入 Todo 名稱。");
+    todoTitleInput.focus();
+    return;
   }
+
+  todos.push({
+    title,
+    description: description || "尚未填寫描述。",
+    completed: false,
+    expanded: false,
+  });
+
+  todoTitleInput.value = "";
+  todoDescriptionInput.value = "";
+  renderTodos();
 }
 
-function createListItem(index) {
-  const li = document.createElement("li");
-  li.textContent = `項目 ${index}：這是一個純前端動態清單`;
-  return li;
-}
+addTodoButton.addEventListener("click", addTodo);
 
-actionButton.addEventListener("click", () => {
-  toggleTheme();
-  updateOutput();
-});
-
-addItemButton.addEventListener("click", () => {
-  const listItem = createListItem(itemCounter);
-  itemList.appendChild(listItem);
-  itemCounter += 1;
-});
-
-// 初始化第一筆範例項目
-itemList.appendChild(createListItem(itemCounter));
-itemCounter += 1;
-updateOutput();
+renderTodos();

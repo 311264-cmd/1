@@ -3,31 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>純前端範例頁面</title>
+  <title>Todo 清單</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="container">
     <header>
-      <h1>純前端網頁示範</h1>
-      <p>使用 HTML、CSS、JavaScript 實作，不套用任何框架。</p>
+      <h1>Todo 清單</h1>
+      <p>純前端實作，使用 HTML、CSS、JavaScript，不套用框架。</p>
     </header>
 
-    <section class="card">
-      <h2>互動按鈕</h2>
-      <p>點擊按鈕後會顯示現在時間，並切換主題色彩。</p>
-      <button id="actionButton" type="button">點我</button>
-      <div id="output" class="output">目前尚未點擊</div>
+    <section class="card form-card">
+      <h2>新增 Todo</h2>
+      <div class="field-group">
+        <label for="todoTitle">new todo</label>
+        <input id="todoTitle" type="text" placeholder="輸入 Todo 名稱" />
+      </div>
+      <div class="field-group">
+        <label for="todoDescription">description</label>
+        <textarea id="todoDescription" rows="4" placeholder="輸入 Todo 描述"></textarea>
+      </div>
+      <button id="addTodoButton" type="button">新增 Todo</button>
     </section>
 
-    <section class="card">
-      <h2>資料清單</h2>
-      <ul id="itemList"></ul>
-      <button id="addItemButton" type="button">新增一筆項目</button>
+    <section class="card list-card">
+      <h2>目前的 Todo Items</h2>
+      <ul id="todoList"></ul>
     </section>
 
     <footer>
-      <p>這是一個純前端靜態網頁，不依賴第三方框架。</p>
+      <p>點擊 Todo 項目可展開描述，右側紅色按鈕可刪除。</p>
     </footer>
   </main>
 
